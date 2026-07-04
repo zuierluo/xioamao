@@ -36,6 +36,27 @@ const { title = '小猫网站 🐱', description = '小猫网站 - 中华田园�
     <meta property="og:locale" content="zh_CN" />
   </head>
   <body>
-    <slot />
+    <a href="#main-content" class="skip-link">跳到主要内容</a>
+    <div id="main-content">
+      <slot />
+    </div>
   </body>
+
+<style>
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--space-4);
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-primary);
+    color: var(--color-text-on-dark);
+    border-radius: var(--radius-md);
+    z-index: 1000;
+    font-weight: var(--fw-bold);
+    transition: top var(--transition-fast);
+  }
+  .skip-link:focus {
+    top: var(--space-2);
+  }
+</style>
 </html>
