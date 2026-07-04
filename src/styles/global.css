@@ -122,6 +122,22 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
+  position: relative;
+}
+
+/* Subtle paw-print dot pattern background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle, var(--color-border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: -1;
 }
 
 img,
@@ -178,6 +194,26 @@ p {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
+}
+
+/* ========================================
+   Section Divider
+   ======================================== */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-border), transparent);
+  margin: 0;
+}
+
+/* ========================================
+   Header scroll shadow transition
+   ======================================== */
+header {
+  transition: box-shadow var(--transition-base);
+}
+
+header.header--scrolled {
+  box-shadow: var(--shadow-lg);
 }
 
 /* ========================================
