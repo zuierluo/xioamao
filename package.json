@@ -1,0 +1,19 @@
+{
+  "name": "xiaomao",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "小猫网站 - 中华田园猫主题网站",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "@astrojs/react": "^4.0.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "@fontsource/noto-sans-sc": "^5.1.0"
+  }
+}

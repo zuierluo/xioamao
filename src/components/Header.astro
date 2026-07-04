@@ -1,0 +1,210 @@
+---
+// 小猫网站 - 顶部导航栏
+// Header: Sticky nav bar with responsive hamburger menu
+---
+
+<header class="header">
+  <nav class="header__nav container">
+    <a href="#" class="header__logo">
+      <span class="header__logo-icon" aria-hidden="true">🐱</span>
+      <span class="header__logo-text">小猫网站</span>
+    </a>
+
+    <button class="header__menu-toggle" aria-label="切换菜单" aria-expanded="false" id="menuToggle">
+      <span class="header__menu-bar"></span>
+      <span class="header__menu-bar"></span>
+      <span class="header__menu-bar"></span>
+    </button>
+
+    <ul class="header__links" id="navLinks">
+      <li><a href="#gallery" class="header__link">猫咪照片</a></li>
+      <li><a href="#breeds" class="header__link">中华猫品种</a></li>
+      <li><a href="#facts" class="header__link">猫咪冷知识</a></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+
+  if (toggle && links) {
+    toggle.addEventListener('click', () => {
+      const isOpen = links.classList.toggle('header__links--open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    // Close menu on link click (mobile)
+    links.querySelectorAll('.header__link').forEach((link) => {
+      link.addEventListener('click', () => {
+        links.classList.remove('header__links--open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Close menu on outside click
+    document.addEventListener('click', (e) => {
+      if (
+        !toggle.contains(e.target as Node) &&
+        !links.contains(e.target as Node)
+      ) {
+        links.classList.remove('header__links--open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-bg-card);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .header__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .header__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: var(--fw-bold);
+    font-size: var(--text-xl);
+    transition: opacity var(--transition-fast);
+  }
+
+  .header__logo:hover {
+    opacity: 0.8;
+  }
+
+  .header__logo-icon {
+    font-size: var(--text-2xl);
+    line-height: 1;
+  }
+
+  .header__logo-text {
+    font-family: var(--font-display);
+  }
+
+  .header__links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .header__link {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    font-weight: var(--fw-medium);
+    color: var(--color-text-light);
+    text-decoration: none;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+    white-space: nowrap;
+  }
+
+  .header__link:hover,
+  .header__link:focus-visible {
+    color: var(--color-primary);
+    background-color: rgba(255, 140, 66, 0.08);
+  }
+
+  .header__link:active {
+    color: var(--color-primary-dark);
+    background-color: rgba(255, 140, 66, 0.12);
+  }
+
+  /* Hamburger toggle */
+  .header__menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: var(--space-2);
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: background-color var(--transition-fast);
+  }
+
+  .header__menu-toggle:hover {
+    background-color: rgba(255, 140, 66, 0.08);
+  }
+
+  .header__menu-bar {
+    display: block;
+    width: 22px;
+    height: 2.5px;
+    background-color: var(--color-text);
+    border-radius: var(--radius-full);
+    transition: transform var(--transition-base), opacity var(--transition-base);
+  }
+
+  /* Hamburger open state */
+  .header__links--open ~ .header__menu-toggle .header__menu-bar:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+  }
+
+  .header__links--open ~ .header__menu-toggle .header__menu-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .header__links--open ~ .header__menu-toggle .header__menu-bar:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+  }
+
+  /* Mobile (< 768px) */
+  @media (max-width: 767px) {
+    .header__menu-toggle {
+      display: flex;
+    }
+
+    .header__links {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: var(--space-1);
+      padding: var(--space-4) var(--space-6);
+      background-color: var(--color-bg-card);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-110%);
+      opacity: 0;
+      transition: transform var(--transition-base), opacity var(--transition-base);
+      pointer-events: none;
+    }
+
+    .header__links--open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .header__link {
+      width: 100%;
+      font-size: var(--text-base);
+      padding: var(--space-3) var(--space-4);
+    }
+  }
+</style>

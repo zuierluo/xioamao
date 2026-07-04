@@ -1,0 +1,143 @@
+---
+// 小猫网站 - 品种卡片
+// BreedCard: Individual breed card with avatar, name, origin, temperament tags, and description
+import type { CatBreed } from '../data/breeds';
+
+export interface Props {
+  breed: CatBreed;
+}
+
+const { breed } = Astro.props;
+---
+
+<article class="breed-card">
+  <div class="breed-card__avatar" style={{ backgroundColor: breed.color }}>
+    <span class="breed-card__emoji" aria-hidden="true">{breed.emoji}</span>
+  </div>
+
+  <div class="breed-card__body">
+    <h3 class="breed-card__name">{breed.name}</h3>
+
+    <p class="breed-card__origin">
+      <span aria-hidden="true">🌍</span> {breed.origin}
+    </p>
+
+    <p class="breed-card__nickname">{breed.nickname}</p>
+
+    <ul class="breed-card__temperaments" aria-label="性格特征">
+      {breed.temperament.map((trait) => (
+        <li class="breed-card__tag">{trait}</li>
+      ))}
+    </ul>
+
+    <p class="breed-card__description">{breed.description}</p>
+  </div>
+</article>
+
+<style>
+  .breed-card {
+    background-color: var(--color-bg-card);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    transition: all var(--transition-base);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .breed-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+
+  /* --- Avatar / Emoji area --- */
+  .breed-card__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 120px;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    flex-shrink: 0;
+  }
+
+  .breed-card__emoji {
+    font-size: 3.5rem;
+    line-height: 1;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+  }
+
+  /* --- Body --- */
+  .breed-card__body {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    flex: 1;
+  }
+
+  .breed-card__name {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--fw-bold);
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .breed-card__origin {
+    font-size: var(--text-sm);
+    color: var(--color-text-light);
+    margin: 0;
+  }
+
+  .breed-card__nickname {
+    font-size: var(--text-sm);
+    color: var(--color-text-lighter);
+    margin: 0;
+    font-weight: var(--fw-medium);
+  }
+
+  /* --- Temperament tags --- */
+  .breed-card__temperaments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-1) 0 0;
+  }
+
+  .breed-card__tag {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: var(--fw-medium);
+    color: var(--color-primary-dark);
+    background-color: rgba(255, 140, 66, 0.12);
+    border-radius: var(--radius-full);
+    line-height: 1.4;
+  }
+
+  /* --- Description --- */
+  .breed-card__description {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text);
+    margin: var(--space-2) 0 0;
+  }
+
+  /* --- Responsive adjustments --- */
+  @media (max-width: 767px) {
+    .breed-card__avatar {
+      height: 100px;
+    }
+
+    .breed-card__emoji {
+      font-size: 2.75rem;
+    }
+
+    .breed-card__body {
+      padding: var(--space-4);
+    }
+  }
+</style>

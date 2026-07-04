@@ -1,0 +1,96 @@
+---
+// 小猫网站 - 首页
+// 组装所有区块: Header → Hero → 照片墙 → 品种 → 冷知识 → Footer
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import CatGallery from '../components/CatGallery';
+import BreedExplorer from '../components/BreedExplorer.astro';
+import CatFacts from '../components/CatFacts';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout>
+  <Header />
+
+  <main>
+    <!-- Hero -->
+    <Hero />
+
+    <!-- 猫咪照片墙 -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <h2 class="section__title">猫咪照片墙</h2>
+        <p class="section__subtitle">每一只小猫都是治愈天使</p>
+        <CatGallery client:load />
+      </div>
+    </section>
+
+    <!-- 中华猫品种 -->
+    <BreedExplorer />
+
+    <!-- 猫咪冷知识 -->
+    <section id="facts" class="section">
+      <div class="container">
+        <CatFacts client:load />
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  // 滚动渐现动画 (Scroll Reveal)
+  document.addEventListener('DOMContentLoaded', () => {
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+      );
+
+      revealElements.forEach((el) => observer.observe(el));
+    } else {
+      // Fallback: show all if no IntersectionObserver
+      revealElements.forEach((el) => el.classList.add('visible'));
+    }
+
+    // 给 section 添加 reveal 类
+    document.querySelectorAll('.section').forEach((el) => {
+      if (!el.classList.contains('reveal')) {
+        el.classList.add('reveal');
+      }
+    });
+  });
+</script>
+
+<style>
+  /* 照片墙 section 背景 */
+  #gallery {
+    background: var(--color-bg);
+  }
+
+  /* 冷知识 section 背景 */
+  #facts {
+    background: var(--color-bg-alt);
+  }
+
+  /* 区块间距 */
+  .section + .section {
+    padding-top: 0;
+  }
+
+  /* Main 标签占满剩余高度 */
+  main {
+    flex: 1;
+  }
+</style>

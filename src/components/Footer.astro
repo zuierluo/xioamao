@@ -1,0 +1,126 @@
+---
+// 小猫网站 - 页脚
+// Footer: Cat-themed footer with brand, paw prints, and links
+---
+
+<footer class="footer">
+  <div class="footer__container container">
+    <!-- Decorative paw prints row -->
+    <div class="footer__paws" aria-hidden="true">
+      <span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span>
+    </div>
+
+    <!-- Brand -->
+    <div class="footer__brand">
+      <span class="footer__logo" aria-hidden="true">🐱</span>
+      <span class="footer__name">小猫网站</span>
+    </div>
+
+    <!-- Copyright -->
+    <p class="footer__copyright">© 2026 小猫网站 · 以爱猫之心打造</p>
+
+    <!-- Back to top -->
+    <a href="#" class="footer__back-top">
+      <span aria-hidden="true">↑</span> 回到顶部
+    </a>
+
+    <!-- Decorative paw prints row -->
+    <div class="footer__paws footer__paws--bottom" aria-hidden="true">
+      <span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: var(--color-bg-alt);
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-12) 0 var(--space-8);
+    margin-top: auto;
+  }
+
+  .footer__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    text-align: center;
+  }
+
+  .footer__paws {
+    display: flex;
+    gap: var(--space-3);
+    font-size: var(--text-lg);
+    opacity: 0.5;
+    letter-spacing: var(--space-2);
+    user-select: none;
+  }
+
+  .footer__paws--bottom {
+    margin-top: var(--space-2);
+    opacity: 0.3;
+    font-size: var(--text-sm);
+  }
+
+  .footer__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .footer__logo {
+    font-size: var(--text-3xl);
+    line-height: 1;
+  }
+
+  .footer__name {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--fw-bold);
+    color: var(--color-text);
+  }
+
+  .footer__copyright {
+    font-size: var(--text-sm);
+    color: var(--color-text-light);
+    line-height: var(--leading-relaxed);
+  }
+
+  .footer__back-top {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: var(--fw-medium);
+    color: var(--color-primary);
+    text-decoration: none;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    background-color: rgba(255, 140, 66, 0.1);
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .footer__back-top:hover {
+    background-color: rgba(255, 140, 66, 0.18);
+    transform: translateY(-1px);
+  }
+
+  .footer__back-top:active {
+    transform: translateY(0);
+  }
+
+  @media (max-width: 767px) {
+    .footer {
+      padding: var(--space-8) 0 var(--space-6);
+    }
+
+    .footer__paws {
+      font-size: var(--text-base);
+      gap: var(--space-2);
+    }
+
+    .footer__paws--bottom {
+      display: none;
+    }
+  }
+</style>

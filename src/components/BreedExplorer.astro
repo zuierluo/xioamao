@@ -1,0 +1,39 @@
+---
+// 小猫网站 - 中华猫品种探索区
+// BreedExplorer: Section wrapper with grid layout for BreedCard components
+import { catBreeds } from '../data/breeds';
+import BreedCard from './BreedCard.astro';
+---
+
+<section class="section" id="breeds">
+  <div class="container">
+    <h2 class="section__title">中华猫品种</h2>
+    <p class="section__subtitle">中国本土猫咪图鉴 · 了解你身边的中华猫</p>
+
+    <div class="breed-grid">
+      {catBreeds.map((breed) => (
+        <BreedCard breed={breed} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .breed-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+  }
+
+  @media (max-width: 1023px) {
+    .breed-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .breed-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

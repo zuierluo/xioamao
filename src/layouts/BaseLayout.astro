@@ -1,0 +1,41 @@
+---
+// 小猫网站 - 基础布局
+// BaseLayout: HTML shell wrapper with meta tags, fonts, and styles
+import '@fontsource/noto-sans-sc/400.css';
+import '@fontsource/noto-sans-sc/500.css';
+import '@fontsource/noto-sans-sc/700.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = '小猫网站 🐱', description = '小猫网站 - 中华田园猫主题网站，了解中华猫品种、欣赏可爱猫咪照片' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <!-- Styles (global.css already imports fontsource) -->
+    <link rel="stylesheet" href="/src/styles/global.css" />
+    <link rel="stylesheet" href="/src/styles/animations.css" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

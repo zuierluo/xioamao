@@ -1,0 +1,437 @@
+---
+// 小猫网站 - 英雄区域
+// Hero: Full-viewport hero with CSS-only cat illustration and Chinese heading text
+// Uses design tokens from global.css and keyframes from animations.css
+---
+
+<section class="hero" id="hero">
+  <div class="container hero__container">
+    <div class="hero__content">
+      <!-- ================================================================ -->
+      <!-- CSS-only Cat Face Illustration (純 CSS 貓咪頭像)                 -->
+      <!-- No images, no SVGs — pure borders, pseudo-elements & transforms -->
+      <!-- ================================================================ -->
+      <div class="hero__cat animate-bob" aria-hidden="true">
+        <!-- Left ear (triangle via border trick) -->
+        <div class="hero__cat-ear hero__cat-ear--left"></div>
+
+        <!-- Right ear -->
+        <div class="hero__cat-ear hero__cat-ear--right"></div>
+
+        <!-- Face -->
+        <div class="hero__cat-face">
+          <!-- Left eye -->
+          <div class="hero__cat-eye hero__cat-eye--left">
+            <div class="hero__cat-pupil"></div>
+          </div>
+
+          <!-- Right eye -->
+          <div class="hero__cat-eye hero__cat-eye--right">
+            <div class="hero__cat-pupil"></div>
+          </div>
+
+          <!-- Nose -->
+          <div class="hero__cat-nose"></div>
+
+          <!-- Mouth -->
+          <div class="hero__cat-mouth"></div>
+
+          <!-- Whiskers (left side, 3 lines) -->
+          <div class="hero__cat-whisker hero__cat-whisker--l1"></div>
+          <div class="hero__cat-whisker hero__cat-whisker--l2"></div>
+          <div class="hero__cat-whisker hero__cat-whisker--l3"></div>
+
+          <!-- Whiskers (right side, 3 lines) -->
+          <div class="hero__cat-whisker hero__cat-whisker--r1"></div>
+          <div class="hero__cat-whisker hero__cat-whisker--r2"></div>
+          <div class="hero__cat-whisker hero__cat-whisker--r3"></div>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- Text Content                                                     -->
+      <!-- ================================================================ -->
+      <h1 class="hero__title">欢迎来到小猫网站</h1>
+      <p class="hero__subtitle">每日吸猫，快乐加倍</p>
+
+      <a href="#gallery" class="hero__cta">开始吸猫</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ==========================================
+     Hero Section
+     ========================================== */
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 64px);
+    background: linear-gradient(
+      180deg,
+      var(--color-bg-alt) 0%,
+      var(--color-bg) 50%,
+      var(--color-bg) 100%
+    );
+    overflow: hidden;
+  }
+
+  .hero__container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-12) 0;
+  }
+
+  /* ==========================================
+     Cat Illustration Container
+     ========================================== */
+  .hero__cat {
+    position: relative;
+    width: 240px;
+    height: 215px;
+    margin-bottom: var(--space-8);
+    flex-shrink: 0;
+  }
+
+  /* ==========================================
+     Cat Face — slightly egg-shaped (narrower
+     top, wider bottom) for a cute look
+     ========================================== */
+  .hero__cat-face {
+    position: absolute;
+    top: 38px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 155px;
+    background: var(--color-primary-light);
+    border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+    z-index: 2;
+    box-shadow: 0 4px 20px rgba(255, 140, 66, 0.2);
+  }
+
+  /* ==========================================
+     Ears — CSS border trick triangles
+     ========================================== */
+  .hero__cat-ear {
+    position: absolute;
+    width: 0;
+    height: 0;
+    z-index: 1;
+    /* Ear wiggle on page load (plays once) */
+    animation: earWiggle 0.5s ease-in-out 1;
+    animation-delay: 0.5s;
+  }
+
+  .hero__cat-ear--left {
+    top: 0;
+    left: 50px;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 50px solid var(--color-primary-light);
+    transform-origin: bottom center;
+  }
+
+  .hero__cat-ear--left::after {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: -17px;
+    width: 0;
+    height: 0;
+    border-left: 17px solid transparent;
+    border-right: 17px solid transparent;
+    border-bottom: 28px solid var(--color-secondary);
+  }
+
+  .hero__cat-ear--right {
+    top: 0;
+    right: 50px;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 50px solid var(--color-primary-light);
+    transform-origin: bottom center;
+    animation-delay: 0.8s;
+  }
+
+  .hero__cat-ear--right::after {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: -17px;
+    width: 0;
+    height: 0;
+    border-left: 17px solid transparent;
+    border-right: 17px solid transparent;
+    border-bottom: 28px solid var(--color-secondary);
+  }
+
+  /* ==========================================
+     Eyes
+     ========================================== */
+  .hero__cat-eye {
+    position: absolute;
+    top: 48px;
+    width: 28px;
+    height: 32px;
+    background: var(--color-bg-card);
+    border-radius: 50%;
+    box-shadow: inset 0 2px 4px rgba(61, 44, 44, 0.08);
+  }
+
+  .hero__cat-eye--left {
+    left: 42px;
+  }
+
+  .hero__cat-eye--right {
+    right: 42px;
+  }
+
+  /* Pupil — vertically elongated oval */
+  .hero__cat-pupil {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 13px;
+    height: 17px;
+    background: var(--color-text);
+    border-radius: 50%;
+  }
+
+  /* ==========================================
+     Nose — inverted triangle (pointing down)
+     ========================================== */
+  .hero__cat-nose {
+    position: absolute;
+    top: 82px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 8px solid var(--color-secondary);
+    z-index: 3;
+  }
+
+  /* ==========================================
+     Mouth — two angled lines forming a ^ smile
+     ========================================== */
+  .hero__cat-mouth {
+    position: absolute;
+    bottom: 44px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 8px;
+    z-index: 3;
+  }
+
+  .hero__cat-mouth::before,
+  .hero__cat-mouth::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 10px;
+    height: 2px;
+    background: var(--color-text-lighter);
+    border-radius: var(--radius-full);
+  }
+
+  .hero__cat-mouth::before {
+    left: 0;
+    transform: rotate(-18deg);
+    transform-origin: right center;
+  }
+
+  .hero__cat-mouth::after {
+    right: 0;
+    transform: rotate(18deg);
+    transform-origin: left center;
+  }
+
+  /* ==========================================
+     Whiskers — thin lines fanning out from
+     the cheeks, extending slightly beyond
+     the face boundary
+     ========================================== */
+  .hero__cat-whisker {
+    position: absolute;
+    height: 1.5px;
+    background: var(--color-text-lighter);
+    border-radius: var(--radius-full);
+    z-index: 3;
+  }
+
+  /* Left side (3 whiskers extending leftward) */
+  .hero__cat-whisker--l1 {
+    top: 72px;
+    right: calc(50% + 14px);
+    width: 78px;
+    transform: rotate(-6deg);
+    transform-origin: right center;
+  }
+
+  .hero__cat-whisker--l2 {
+    top: 78px;
+    right: calc(50% + 14px);
+    width: 84px;
+  }
+
+  .hero__cat-whisker--l3 {
+    top: 84px;
+    right: calc(50% + 14px);
+    width: 78px;
+    transform: rotate(6deg);
+    transform-origin: right center;
+  }
+
+  /* Right side (3 whiskers extending rightward) */
+  .hero__cat-whisker--r1 {
+    top: 72px;
+    left: calc(50% + 14px);
+    width: 78px;
+    transform: rotate(6deg);
+    transform-origin: left center;
+  }
+
+  .hero__cat-whisker--r2 {
+    top: 78px;
+    left: calc(50% + 14px);
+    width: 84px;
+  }
+
+  .hero__cat-whisker--r3 {
+    top: 84px;
+    left: calc(50% + 14px);
+    width: 78px;
+    transform: rotate(-6deg);
+    transform-origin: left center;
+  }
+
+  /* ==========================================
+     Typography
+     ========================================== */
+  .hero__title {
+    font-family: var(--font-display);
+    font-size: var(--text-5xl);
+    font-weight: var(--fw-black);
+    line-height: var(--leading-tight);
+    color: var(--color-text);
+    margin-bottom: var(--space-3);
+    letter-spacing: -0.02em;
+  }
+
+  .hero__subtitle {
+    font-family: var(--font-body);
+    font-size: var(--text-xl);
+    font-weight: var(--fw-medium);
+    color: var(--color-text-light);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-10);
+  }
+
+  /* ==========================================
+     CTA Button
+     ========================================== */
+  .hero__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3) var(--space-10);
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: var(--fw-bold);
+    color: var(--color-text-on-dark);
+    background: var(--color-primary);
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color var(--transition-base), transform var(--transition-fast), box-shadow var(--transition-base);
+    box-shadow: 0 4px 14px rgba(255, 140, 66, 0.35);
+  }
+
+  .hero__cta:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 140, 66, 0.45);
+  }
+
+  .hero__cta:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(255, 140, 66, 0.3);
+  }
+
+  .hero__cta:focus-visible {
+    outline: 2px solid var(--color-primary-dark);
+    outline-offset: 3px;
+  }
+
+  /* ==========================================
+     Responsive — Tablet & Mobile
+     ========================================== */
+  @media (max-width: 767px) {
+    .hero {
+      min-height: calc(100vh - 56px);
+    }
+
+    .hero__content {
+      padding: var(--space-8) 0;
+    }
+
+    .hero__cat {
+      width: 180px;
+      height: 160px;
+      margin-bottom: var(--space-6);
+      transform: scale(0.75);
+      transform-origin: center center;
+    }
+
+    .hero__title {
+      font-size: var(--text-3xl);
+      margin-bottom: var(--space-2);
+    }
+
+    .hero__subtitle {
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-8);
+    }
+
+    .hero__cta {
+      padding: var(--space-3) var(--space-8);
+      font-size: var(--text-base);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero__cat {
+      transform: scale(0.6);
+      margin-bottom: var(--space-4);
+    }
+
+    .hero__title {
+      font-size: var(--text-2xl);
+    }
+
+    .hero__subtitle {
+      font-size: var(--text-base);
+      margin-bottom: var(--space-6);
+    }
+
+    .hero__cta {
+      padding: var(--space-2) var(--space-6);
+      font-size: var(--text-sm);
+    }
+  }
+</style>
