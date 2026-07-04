@@ -36,6 +36,7 @@ const { breed } = Astro.props;
 
 <style>
   .breed-card {
+    position: relative;
     background-color: var(--color-bg-card);
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-md);
@@ -45,9 +46,28 @@ const { breed } = Astro.props;
     flex-direction: column;
   }
 
+  /* Top accent bar - slides in from left on hover */
+  .breed-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--color-primary);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--transition-base);
+  }
+
   .breed-card:hover {
     box-shadow: var(--shadow-lg);
     transform: translateY(-4px);
+  }
+
+  .breed-card:hover::before {
+    transform: scaleX(1);
   }
 
   /* --- Avatar / Emoji area --- */
